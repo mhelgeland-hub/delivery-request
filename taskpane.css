@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 12px 14px 20px;
+  font-family: "Segoe UI", Aptos, Calibri, sans-serif;
+  font-size: 13px; color: #1f1f1f; background: #fff;
+}
+h1 { font-size: 18px; margin: 0 0 2px; }
+.sub { margin: 0 0 12px; color: #616161; font-size: 12px; }
+label { display: block; margin: 10px 0 3px; font-weight: 600; }
+.req { color: #c4314b; }
+.opt { color: #707070; font-weight: 400; }
+input, textarea {
+  width: 100%; padding: 6px 8px; font: inherit;
+  border: 1px solid #c8c8c8; border-radius: 4px; background: #fff;
+}
+input:focus, textarea:focus { outline: 2px solid #0f6cbd; outline-offset: -1px; border-color: #0f6cbd; }
+input.invalid, textarea.invalid { border-color: #c4314b; background: #fdf3f4; }
+textarea { resize: vertical; }
+.row { display: flex; gap: 6px; }
+.row input { flex: 1; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+button {
+  font: inherit; padding: 7px 14px; border-radius: 4px; cursor: pointer;
+  border: 1px solid #c8c8c8; background: #fff; color: #1f1f1f;
+}
+button:hover { background: #f3f3f3; }
+button.small { padding: 4px 10px; }
+button.primary { background: #0f6cbd; border-color: #0f6cbd; color: #fff; font-weight: 600; }
+button.primary:hover { background: #115ea3; }
+button:disabled { opacity: .6; cursor: default; }
+.buttons { display: flex; gap: 8px; margin-top: 16px; }
+#message { margin-top: 12px; padding: 8px 10px; border-radius: 4px; }
+#message.error { background: #fdf3f4; color: #a4262c; border: 1px solid #eeacb2; }
+#message.ok { background: #f1faf1; color: #0e700e; border: 1px solid #9fd89f; }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MPC Delivery Request</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+  <header>
+    <h1>Delivery Request</h1>
+    <p class="sub">Creates an email to Shipping. Nothing sends until you click Send.</p>
+  </header>
+
+  <form id="form" novalidate>
+    <label for="requestedBy">Requested by <span class="req">*</span></label>
+    <div class="row">
+      <input id="requestedBy" type="text" autocomplete="off" placeholder="Jim Suterko">
+      <button type="button" id="meBtn" class="small" title="Fill in your own name and email">Me</button>
+    </div>
+
+    <label for="requesterEmail">Requester's email <span class="opt">(gets a copy)</span></label>
+    <input id="requesterEmail" type="email" autocomplete="off" placeholder="jsuterko@mpcmech.com">
+
+    <div class="two">
+      <div>
+        <label for="deliveryDate">Delivery date <span class="req">*</span></label>
+        <input id="deliveryDate" type="date">
+      </div>
+      <div>
+        <label for="deliveryTime">Time <span class="opt">(optional)</span></label>
+        <input id="deliveryTime" type="text" placeholder="6am, am, pm">
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <label for="jobName">Job name <span class="req">*</span></label>
+        <input id="jobName" type="text" placeholder="AOC Cardio">
+      </div>
+      <div>
+        <label for="jobNumber">Job number <span class="req">*</span></label>
+        <input id="jobNumber" type="text" placeholder="C25037">
+      </div>
+    </div>
+
+    <label for="contact">Jobsite contact <span class="opt">(blank = requester)</span></label>
+    <input id="contact" type="text">
+
+    <label for="material">Material / equipment <span class="req">*</span></label>
+    <textarea id="material" rows="2" placeholder="Sheets 7 &amp; 8 duct &amp; fittings, misc"></textarea>
+
+    <label for="instructions">Instructions <span class="opt">(optional)</span></label>
+    <textarea id="instructions" rows="2" placeholder="Drop at north gate"></textarea>
+
+    <div id="message" role="alert" hidden></div>
+
+    <div class="buttons">
+      <button type="submit" id="createBtn" class="primary">Create Email</button>
+      <button type="button" id="clearBtn">Clear</button>
+    </div>
+  </form>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
