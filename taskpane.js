@@ -99,12 +99,31 @@ function callAsync(fn) {
   });
 }
 
+
+/* ---------- pop-up window mode (opened from the ribbon button) ---------- */
+var IN_DIALOG = /[?&]dialog=1/.test(window.location.search);
+function qp(name) {
+  var m = new RegExp("[?&]" + name + "=([^&]*)").exec(window.location.search);
+  return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+}
+function sendToOutlook(email) {
+  Office.context.ui.messageParent(JSON.stringify({ action: "create", email: email }));
+}
+function cancelDialog() {
+  if (IN_DIALOG) Office.context.ui.messageParent(JSON.stringify({ action: "cancel" }));
+}
+function myProfile() {
+  if (IN_DIALOG) return { displayName: qp("name"), emailAddress: qp("email") };
+  return Office.context.mailbox.userProfile;
+}
+
 function createEmail(e) {
   if (e) e.preventDefault();
   var problem = validate();
   if (problem) { showMessage(problem, "error"); return; }
 
   var email = buildEmail();
+  if (IN_DIALOG) { sendToOutlook(email); return; }
   var mailbox = Office.context.mailbox;
   var item = mailbox.item;
 
@@ -139,13 +158,21 @@ function clearForm() {
 }
 
 function fillMe() {
-  var p = Office.context.mailbox.userProfile;
+  var p = myProfile();
   $("requestedBy").value = p.displayName || "";
   $("requesterEmail").value = p.emailAddress || "";
 }
 
 Office.onReady(function () {
   $("form").addEventListener("submit", createEmail);
+  ["input", "change"].forEach(function (ev) {
+    $("form").addEventListener(ev, function (e) { if (e.target.classList) e.target.classList.remove("invalid"); });
+  });
   $("clearBtn").addEventListener("click", clearForm);
+  if (IN_DIALOG) {
+    document.body.classList.add("dialog");
+    $("cancelBtn").hidden = false;
+    $("cancelBtn").addEventListener("click", cancelDialog);
+  }
   $("meBtn").addEventListener("click", fillMe);
 });
