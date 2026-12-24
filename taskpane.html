@@ -16,12 +16,9 @@
   <form id="form" novalidate>
     <label for="requestedBy">Requested by <span class="req">*</span></label>
     <div class="row">
-      <input id="requestedBy" type="text" autocomplete="off" placeholder="Jim Suterko">
-      <button type="button" id="meBtn" class="small" title="Fill in your own name and email">Me</button>
+      <input id="requestedBy" type="text" autocomplete="off">
+      <button type="button" id="meBtn" class="small" title="Fill in your own name">Me</button>
     </div>
-
-    <label for="requesterEmail">Requester's email <span class="opt">(gets a copy)</span></label>
-    <input id="requesterEmail" type="email" autocomplete="off" placeholder="jsuterko@mpcmech.com">
 
     <div class="two">
       <div>
@@ -29,30 +26,30 @@
         <input id="deliveryDate" type="date">
       </div>
       <div>
-        <label for="deliveryTime">Time <span class="opt">(optional)</span></label>
-        <input id="deliveryTime" type="text" placeholder="6am, am, pm">
+        <label for="deliveryTime">Time</label>
+        <input id="deliveryTime" type="text">
       </div>
     </div>
 
     <div class="two">
       <div>
         <label for="jobName">Job name <span class="req">*</span></label>
-        <input id="jobName" type="text" placeholder="AOC Cardio">
+        <input id="jobName" type="text">
       </div>
       <div>
         <label for="jobNumber">Job number <span class="req">*</span></label>
-        <input id="jobNumber" type="text" placeholder="C25037">
+        <input id="jobNumber" type="text">
       </div>
     </div>
 
-    <label for="contact">Jobsite contact <span class="opt">(blank = requester)</span></label>
+    <label for="contact">Jobsite contact</label>
     <input id="contact" type="text">
 
     <label for="material">Material / equipment <span class="req">*</span></label>
-    <textarea id="material" rows="2" placeholder="Sheets 7 &amp; 8 duct &amp; fittings, misc"></textarea>
+    <textarea id="material" rows="2"></textarea>
 
-    <label for="instructions">Instructions <span class="opt">(optional)</span></label>
-    <textarea id="instructions" rows="2" placeholder="Drop at north gate"></textarea>
+    <label for="instructions">Instructions</label>
+    <textarea id="instructions" rows="2"></textarea>
 
     <div id="message" role="alert" hidden></div>
 

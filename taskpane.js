@@ -1,8 +1,9 @@
 /* MPC Delivery Request - Outlook add-in
  * ---- Settings: change these in one place ---- */
 var SHIPPING_EMAIL = "shipping@mpcmech.com";
-var GREETING = "Dawn,";
+var GREETING = "Shipping,";
 var SUBJECT_LINE = "Delivery request";
+var EMAIL_DOMAIN = "mpcmech.com";   // requester's email = first initial + last name @ this domain
 /* -------------------------------------------- */
 
 var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -38,6 +39,18 @@ function formatTime(t) {
   return /^\d/.test(t) ? " at " + t : " " + t;
 }
 
+
+/* "Jim Suterko" -> "jsuterko@mpcmech.com" (MPC's address pattern).
+ * Middle names/initials are ignored; returns "" if only one name is given. */
+function emailFromName(name) {
+  var parts = name.replace(/\(.*?\)/g, "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length < 2) return "";
+  var first = parts[0].replace(/[^a-z]/gi, "");
+  var last = parts[parts.length - 1].replace(/[^a-z]/gi, "");
+  if (!first || !last) return "";
+  return (first.charAt(0) + last).toLowerCase() + "@" + EMAIL_DOMAIN;
+}
+
 function buildEmail() {
   var requester = val("requestedBy");
   var when = formatDate(val("deliveryDate")) + formatTime(val("deliveryTime"));
@@ -57,7 +70,7 @@ function buildEmail() {
     "<p>" + lines + "</p><p>&nbsp;</p></div>";
 
   var to = [SHIPPING_EMAIL];
-  var cc = val("requesterEmail");
+  var cc = emailFromName(requester);
   if (cc && cc.toLowerCase() !== SHIPPING_EMAIL) to.push(cc);
 
   return { to: to, subject: SUBJECT_LINE, html: html };
@@ -71,11 +84,6 @@ function validate() {
   });
   if (missing.length) return "Please fill in: " + missing.join(", ") + ".";
   if (!formatDate(val("deliveryDate"))) { $("deliveryDate").classList.add("invalid"); return "Please pick a valid delivery date."; }
-  var email = val("requesterEmail");
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    $("requesterEmail").classList.add("invalid");
-    return "The requester's email doesn't look right.";
-  }
   return null;
 }
 
@@ -160,7 +168,6 @@ function clearForm() {
 function fillMe() {
   var p = myProfile();
   $("requestedBy").value = p.displayName || "";
-  $("requesterEmail").value = p.emailAddress || "";
 }
 
 Office.onReady(function () {
